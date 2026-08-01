@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Girlfriend's Day</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="app-container">
+        <!-- 1. The Envelope Section -->
+        <section class="section" id="envelope-section">
+            <div class="tag">✦ HAPPY GIRLFRIEND'S DAY</div>
+            <h1 class="main-title">hi, my love ♡</h1>
+            <p class="subtitle">I made this so you'd remember - you are so,<br>so loved.</p>
+            
+            <div class="envelope-container" id="envelope" onclick="openEnvelope()">
+                <div class="envelope-wrapper">
+                    <!-- Pure CSS Envelope -->
+                    <div class="envelope-back"></div>
+                    <div class="envelope-paper">
+                        <div class="paper-text">a small something, made<br>just for you<br>♡</div>
+                    </div>
+                    <div class="envelope-front"></div>
+                    <div class="envelope-flap" id="envelope-flap"></div>
+                    <div class="heart-seal" id="heart-seal">L</div>
+                </div>
+            </div>
+            
+            <button class="next-btn" id="env-next" onclick="scrollToSection('music-section')" style="opacity: 0; pointer-events: none;">CONTINUE <span>&darr;</span></button>
+        </section>
+
+        <!-- 2. Music Player Section -->
+        <section class="section hidden-section" id="music-section">
+            <div class="tag">our song</div>
+            <div class="play-indicator">♥ PRESS PLAY</div>
+            <h1 class="main-title">this song always brings<br>me back to you</h1>
+            <p class="subtitle">press play, close your eyes — I'll be there too.</p>
+            
+            <div class="music-player">
+                <div class="album-art">
+                    <!-- Placeholder album art -->
+                    <img src="https://picsum.photos/80/80?random=1" alt="Album Art">
+                </div>
+                <div class="track-info">
+                    <h3>Main Tera Ho Gaya</h3>
+                    <p>OUR SONG ♡</p>
+                    <div class="progress-bar-container" id="progress-container">
+                        <div class="progress" id="progress"></div>
+                    </div>
+                    <div class="time">
+                        <span id="current-time">0:00</span>
+                        <span id="duration">0:00</span>
+                    </div>
+                </div>
+                <button class="play-btn" id="play-btn">
+                    <svg id="play-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    <svg id="pause-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="display: none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                </button>
+                <audio id="audio" src="assets/main_tera_ho_gaya.mp3"></audio>
+            </div>
+            
+            <p class="handwriting">I'll be humming this until I see you again ♡</p>
+            
+            <div class="up-next">
+                <span class="up-next-tag">UP NEXT ✦</span>
+                <p>next — a few of my favourite yous &rarr;</p>
+                <button class="action-btn" onclick="scrollToSection('gallery-section')">SEE YOUR PICTURES &rarr;</button>
+            </div>
+        </section>
+
+        <!-- 3. Photo Gallery Section -->
+        <section class="section hidden-section" id="gallery-section">
+            <div class="tag">my favourite pictures of you</div>
+            <div class="play-indicator">♥ MY FAVOURITE GIRL</div>
+            <h1 class="main-title">every version of you,<br>my favourite</h1>
+            <p class="subtitle">every picture reminds me how lucky I am ♡</p>
+            
+            <div class="gallery-container">
+                <button class="slider-btn prev" id="prev-btn">&larr;</button>
+                
+                <div class="polaroid">
+                    <div class="polaroid-image">
+                        <img id="gallery-img" src="assets/img1.jpg" alt="Favourite Picture">
+                    </div>
+                    <div class="polaroid-caption">
+                        <div class="counter" id="gallery-counter">01 / 04</div>
+                        <p class="caption-text" id="gallery-text">this is the face I think about all day.</p>
+                    </div>
+                </div>
+                
+                <button class="slider-btn next" id="next-btn">&rarr;</button>
+            </div>
+            
+            <div class="up-next">
+                <span class="up-next-tag">UP NEXT ✦</span>
+                <p>next — a little wheel of reasons &rarr;</p>
+                <button class="action-btn" onclick="scrollToSection('wheel-section')">SPIN THE WHEEL &rarr;</button>
+            </div>
+        </section>
+
+        <!-- 4. Spinning Wheel Section -->
+        <section class="section hidden-section" id="wheel-section">
+            <div class="tag">reasons, on a little wheel</div>
+            <h1 class="main-title">pick a reason, any reason</h1>
+            <p class="subtitle">every one of them is true ♡</p>
+            
+            <div class="wheel-wrapper">
+                <div class="wheel-container">
+                    <div class="pointer"></div>
+                    <div class="wheel" id="wheel">
+                        <!-- CSS Conic Gradient Wheel -->
+                    </div>
+                    <div class="wheel-center">♡</div>
+                </div>
+            </div>
+            
+            <button class="spin-btn" id="spin-btn">SPIN IT ↻</button>
+            
+            <div class="reason-display" id="reason-display" style="opacity: 0;">
+                <span class="small-tag">HERE'S ONE</span>
+                <p id="reason-text">...</p>
+            </div>
+            
+            <div class="up-next">
+                <span class="up-next-tag">UP NEXT ✦</span>
+                <p>next — a letter I wrote for you &rarr;</p>
+                <button class="action-btn" onclick="scrollToSection('letter-section')">READ MY LETTER &rarr;</button>
+            </div>
+        </section>
+
+        <!-- 5. Letter Section -->
+        <section class="section hidden-section" id="letter-section">
+            <div class="tag">a letter for you</div>
+            
+            <div class="letter-paper">
+                <div class="small-tag">✦ A LETTER, JUST FOR YOU ✦</div>
+                <h1 class="main-title letter-title">Dear Anupama,</h1>
+                
+                <p>Happy Girlfriend's Day to the most special girl in my life. Thank you for filling my days with love, laughter, and happiness. Every moment with you is a memory I cherish.</p>
+                
+                <div class="stickers">
+                    <div class="sticker-wrapper"><img src="assets/img1.jpg" alt="Anupama" class="sticker" style="object-fit: cover;"></div>
+                    <div class="sticker-wrapper"><img src="assets/img2.jpg" alt="Anupama" class="sticker" style="object-fit: cover;"></div>
+                    <div class="sticker-wrapper"><img src="assets/img3.jpg" alt="Anupama" class="sticker" style="object-fit: cover;"></div>
+                </div>
+                
+                <p>You are my favorite person, my biggest smile, and my happiest place. I feel so lucky to have you by my side.</p>
+                
+                <p>I promise to keep loving you, caring for you, and making beautiful memories together.<br><br>I love you today, tomorrow, and always. ❤️</p>
+                
+                <div class="signature">
+                    <p class="handwriting-sig">yours, always.</p>
+                    <span class="sig-name">— SAIKAT</span>
+                </div>
+            </div>
+            
+            <div class="up-next">
+                <span class="up-next-tag">UP NEXT ✦</span>
+                <p>next — one small secret &rarr;</p>
+                <button class="action-btn" onclick="scrollToSection('scratch-section')">ONE SMALL SECRET &rarr;</button>
+            </div>
+        </section>
+
+        <!-- 6. Scratch Card Section -->
+        <section class="section hidden-section" id="scratch-section">
+            <div class="tag">just between us</div>
+            <div class="play-indicator">✦ A SMALL SECRET</div>
+            <h1 class="main-title">scratch this — softly</h1>
+            <p class="subtitle">something I mean with my whole heart. use your finger.</p>
+            
+            <div class="scratch-wrapper">
+                <div class="scratch-container" id="scratch-container">
+                    <div class="secret-message">
+                        <span>I love you, always ♡</span>
+                    </div>
+                    <canvas id="scratch-pad"></canvas>
+                </div>
+            </div>
+            
+            <p class="handwriting">if you smiled — that was the whole point ♡</p>
+            
+            <div class="up-next">
+                <span class="up-next-tag">UP NEXT ✦</span>
+                <p>one last little thing &rarr;</p>
+                <button class="action-btn" onclick="scrollToSection('final-section')">ONE LAST THING &rarr;</button>
+            </div>
+        </section>
+
+        <!-- 7. Final Section -->
+        <section class="section hidden-section" id="final-section">
+            <div class="play-indicator">✦ FOR YOU, REALLY</div>
+            <h1 class="main-title">here, these are for you 🌷</h1>
+            <p class="handwriting">quick — before someone sees 👀</p>
+            
+            <div class="animation-container">
+                <img src="assets/cat-flowers.jpg" alt="Cute Illustration" class="final-img" style="border-radius: 50%;">
+            </div>
+            
+            <p class="subtitle final-text">don't say anything — just take them, keep the<br>smile, and pretend you didn't catch me<br>blushing ☺️</p>
+            <p class="handwriting signature-final">— yours, always</p>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
